@@ -10,13 +10,13 @@
 </head>
 
 <body>
-  <header class="header">
+  <header class="header header_scrolled">
     <div class="container header_container">
       <div class="header_content">
         <a href="#" class="header_logo">
           <span>Panto</span>
         </a>
-        <ul class="header_menu">
+        <ul class="header_menu" id="header_menu">
           <li class="header_menu_item">
             <a href="#">Furnitures</a>
           </li>
@@ -30,10 +30,15 @@
             <a href="#">Contact</a>
           </li>
         </ul>
-        <a href="#" class="header_shop">
-          <i class="fa-solid fa-shop"></i>
-          <span>0</span>
-        </a>
+        <div class="header_action">
+          <a href="#" class="header_shop">
+            <i class="fa-solid fa-shop"></i>
+            <span>0</span>
+          </a>
+          <a href="#" class="header_menu_btn" id="header_menu_btn">
+            <i class="fa-solid fa-bars"></i>
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -60,12 +65,11 @@
     <section class="About_Us">
       <div class="container">
         <div class="about_us_content">
-          <!--Left-Part-->
+          
           <h2 class="about_us_title">
             Why<br>Choosing Us
           </h2>
 
-          <!--Right-Part-->
           <div class="about_us_description">
             <div class="about_us_desc1">
               <h4 class="desc1_title">
@@ -184,11 +188,11 @@
     <section class="experience">
       <div class="container">
         <div class="experience_content">
-          <!--Partie gauche-->
+
           <div class="content_left_img">
             <img src="assets/images/Rectangle1.png" alt="left img">
           </div>
-          <!--Partie droite-->
+          
           <div class="experience_content_right">
             <h4 class="content_right_ftitle">EXPERIENCES</h4>
             <h2 class="content_right_title">
@@ -211,7 +215,7 @@
       <div class="container">
         <div class="materials__content">
           <div class="material_content_left">
-            <!--Left__part3-->
+            
             <h3 class="materials_cate">MATERIALS</h3>
             <h2 class="materials__title">
               Very serious<br>
@@ -227,7 +231,7 @@
           </div>
           <div class="materials_img">
             <div class="materials_img_part1">
-              <!--Right__part3-->
+              
               <img src="assets/images/Rectangle2.png" alt="chair image">
               <img src="assets/images/Rectangle3.png" alt="Chair image">
             </div>
