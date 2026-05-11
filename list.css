@@ -1,75 +1,176 @@
 * {
-    padding: o;
+    padding: 0;
     margin: 0;
-    font-family: 'system-ui',sans-serif;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
 }
 
-.form{
-    width: 500px;
+body {
+    background: #f4f7fb;
+    padding: 40px 20px;
+    color: #1e293b;
+}
+
+.form {
+    width: 100%;
+    max-width: 520px;
     margin: 50px auto;
-}
-
-.form_item{
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    margin-bottom: 20px;
-}
-
-input{
-    height: 38px;
-    border-radius: 10px;
-    border: 1px solid silver;
-}
-
-input:focus{
-    outline: none;
-}
-
-.form_item button{
-    border: none;
-    border-radius: 10px;
-    padding:12px 10px;
-    background-color: silver;
-    cursor:pointer;
-
-}
-button:hover{
-    background-color: rgb(5, 128, 11);
-    color:#fff;
-    transition: 0.3s;
-}
-
-
-table {
-    margin: 100px auto;
-    padding: 20px;
-    border-collapse: collapse;
-    border: 3px solid rgb(0, 0, 0);
-    background-color: silver
-    
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .title {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    color: rgb(0, 0, 0);
-    width: 400px;
-    font-size: 40px;
-    margin-bottom: 20px;
+    color: #0f172a;
+    font-size: 38px;
+    margin-bottom: 25px;
+    text-align: center;
+    letter-spacing: 1px;
+}
 
+.form_item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.form_item label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input {
+    height: 48px;
+    border-radius: 14px;
+    border: 1px solid #dbeafe;
+    padding: 0 14px;
+    font-size: 15px;
+    background: #f8fafc;
+    transition: 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.form_item button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.form_item button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+table {
+    width: 100%;
+    max-width: 1000px;
+    margin: 80px auto;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+thead {
+    background: #0f172a;
+    color: white;
 }
 
 tr th {
-    border: 2px solid black;
-    padding: 5px 15px;
+    padding: 18px 15px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    text-align: left;
 }
 
 tr td {
-    border: 2px solid black;
-    padding: 5px 15px;
-
+    padding: 16px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    color: #334155;
 }
 
-tbody tr:nth-child(odd) {
-    background-color: rgb(206, 205, 205);
-} 
+tbody tr {
+    transition: 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.edit_btn,
+.delete_btn {
+    border: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    color: white;
+}
+
+
+.edit_btn {
+    background: #3b82f6;
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.2);
+}
+
+.edit_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+}
+
+.delete_btn {
+    background: #dc2626;
+    box-shadow: 0 6px 15px rgba(220, 38, 38, 0.2);
+}
+
+.delete_btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.35);
+}
+
+
+@media (max-width: 700px) {
+    .form {
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 30px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}

@@ -65,6 +65,7 @@ class Student {
         this.firstname = ''
         this.adress = ''
         this.contact = ''
+        this.editingId = null
     }
 
     registered() {
@@ -83,32 +84,60 @@ class Student {
                 }
 
                 const studentList = JSON.parse(localStorage.getItem('studentList')) || []
-                const studentInfos = {
-                    id: studentList.length + 1,
-                    lastname: lastnameTagValue,
-                    firstname: firstnameTagValue,
-                    address: adressTagValue,
-                    contact: contactTagValue
+
+                if (this.editingId !== null) {
+                    const index = studentList.findIndex((item) => item.id === this.editingId)
+                    if (index !== -1) {
+                        studentList[index].lastname = lastnameTagValue
+                        studentList[index].firstname = firstnameTagValue
+                        studentList[index].address = adressTagValue
+                        studentList[index].contact = contactTagValue
+                    }
+                    this.editingId = null
+                    const submitBtn = form_tag.querySelector('button[type="submit"]')
+                    if (submitBtn) submitBtn.textContent = 'Enregistrer'
+                } else {
+                    const studentInfos = {
+                        id: studentList.length + 1,
+                        lastname: lastnameTagValue,
+                        firstname: firstnameTagValue,
+                        address: adressTagValue,
+                        contact: contactTagValue
+                    }
+                    studentList.push(studentInfos)
                 }
-                studentList.push(studentInfos)
 
                 localStorage.setItem('studentList', JSON.stringify(studentList))
                 this.display()
-
                 form_tag.reset()
-
             })
         }
-
     }
 
-    edit() {
+    edit(studentId) {
+        const studentList = JSON.parse(localStorage.getItem('studentList')) || []
+        const student = studentList.find((item) => item.id === studentId)
+        if (!student) return
 
+        const form_tag = document.getElementById('studentform')
+        if (!form_tag) return
+
+        form_tag.querySelector('input[name="last_name"]').value = student.lastname
+        form_tag.querySelector('input[name="first_name"]').value = student.firstname
+        form_tag.querySelector('input[name="adress"]').value = student.address
+        form_tag.querySelector('input[name="contact"]').value = student.contact
+
+        this.editingId = studentId
+
+        const submitBtn = form_tag.querySelector('button[type="submit"]')
+        if (submitBtn) submitBtn.textContent = 'Modifier'
+
+        form_tag.scrollIntoView({ behavior: 'smooth' })
     }
 
     delete(studentId) {
         const studentList = JSON.parse(localStorage.getItem('studentList'))
-        const otherStudent = studentList.filter((item)=> item.id !== studentId)
+        const otherStudent = studentList.filter((item) => item.id !== studentId)
         localStorage.setItem('studentList', JSON.stringify(otherStudent))
         this.display()
     }
@@ -120,17 +149,6 @@ class Student {
         if (studentList) {
             if (studentList.length > 0) {
                 studentList.forEach((student) => {
-                    /*tbodyTag.innerHTML += `<tr>
-                        <td>${student.id}</td>
-                        <td>${student.lastname}</td>
-                        <td>${student.firstname}</td>
-                        <td>${student.address}</td>
-                        <td>${student.contact}</td>
-                        <td>
-                            <button>Edit</button>
-                            <button onclick="${this.delete(student.id)}">Delete</button>
-                        </td>
-                    </tr>`*/
                     const trTag = document.createElement('tr')
                     trTag.innerHTML = `
                         <td>${student.id}</td>
@@ -139,17 +157,24 @@ class Student {
                         <td>${student.address}</td>
                         <td>${student.contact}</td>
                         <td>
-                            <button>Edit</button>
-                            <button>Delete</button>
+                            <button class="edit_btn" >Edit</button>
+                            <button class="delete_btn" >Delete</button>
                         </td>
                     `
+                    const editButtonTag = trTag.querySelector("button:nth-child(1)")
+                    if (editButtonTag) {
+                        editButtonTag.addEventListener('click', () => {
+                            this.edit(student.id)
+                        })
+                    }
+
                     const deleteButtonTag = trTag.querySelector("button:nth-child(2)")
-                    if(deleteButtonTag){
+                    if (deleteButtonTag) {
                         deleteButtonTag.addEventListener('click', () => {
                             this.delete(student.id)
                         })
                     }
-                    
+
                     tbodyTag.appendChild(trTag)
                 })
             } else {
@@ -157,33 +182,33 @@ class Student {
                     <td colspan="6" style='text-align:center;'>Aucun étudiant enregistré</td>
                 </tr>`
             }
-
         }
     }
 }
+
 const student = new Student()
 student.registered()
 student.display()
 
-/* const STUDENT = {
-    firstname : "",
-    lastname : "toto",
-    contact : "",
-    adress : "",
+const STUDENT = {
+    firstname: "",
+    lastname: "toto",
+    contact: "",
+    adress: "",
 
-    registered : ()=>{
-
-    },
-
-    edit : ()=>{
+    registered: () => {
 
     },
 
-    delete : ()=>{
+    edit: () => {
+
+    },
+
+    delete: () => {
 
     }
 }
-console.log(STUDENT.lastname); */
+console.log(STUDENT.lastname)
 
 
 
